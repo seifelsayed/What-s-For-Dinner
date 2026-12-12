@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner — Random Recipe Picker</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="css/styles.css" rel="stylesheet" />
+  </head>
+  <body
+    data-bs-spy="scroll"
+    data-bs-target="#recipeToc"
+    data-bs-root-margin="-144px 0px -72% 0px"
+    tabindex="0"
+  >
+    <a
+      class="visually-hidden-focusable position-absolute top-0 start-0 m-3 btn btn-sm btn-dark z-3"
+      href="#ingredients"
+      >Skip to recipe</a
+    >
+
+    <!-- Header -->
+    <header
+      class="site-header navbar navbar-expand-lg bg-white border-bottom border-warning-subtle sticky-top p-0"
+    >
+      <div class="container-xxl py-2 flex-nowrap">
+        <a
+          class="navbar-brand d-flex align-items-center gap-3 py-0 me-0"
+          href="index.html"
+        >
+          <span
+            class="brand-mark brand-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm flex-shrink-0"
+          >
+            <i class="bi bi-egg-fried" aria-hidden="true"></i>
+          </span>
+          <span class="brand-copy d-flex flex-column">
+            <span class="brand-title fw-bold lh-sm text-truncate"
+              >What's For Dinner</span
+            >
+            <span
+              class="brand-tagline small text-secondary fw-normal lh-sm mt-1 text-truncate"
+              >Your daily meal inspiration</span
+            >
+          </span>
+        </a>
+
+        <!-- Desktop actions -->
+        <div class="d-none d-lg-flex align-items-center gap-2 ms-auto">
+          <button
+            class="btn btn-light border-0 rounded-circle icon-btn d-inline-flex align-items-center justify-content-center"
+            type="button"
+            aria-label="Saved recipes"
+            title="Saved recipes"
+          >
+            <i class="bi bi-bookmark" aria-hidden="true"></i>
+          </button>
+          <button
+            class="btn btn-light border-0 rounded-circle icon-btn d-inline-flex align-items-center justify-content-center"
+            type="button"
+            aria-label="Recent recipes"
+            title="Recent recipes"
+          >
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+          </button>
+          <button
+            class="btn btn-light border-0 rounded-circle icon-btn d-inline-flex align-items-center justify-content-center"
+            type="button"
+            aria-label="Settings"
+            title="Settings"
+          >
+            <i class="bi bi-gear" aria-hidden="true"></i>
+          </button>
+          <button
+            class="profile-btn btn p-0 border-0 rounded-circle ms-1"
+            type="button"
+            aria-label="Open profile"
+            title="Profile"
+          >
+            <img
+              src="assets/img/avatar-4-small.jpg"
+              alt="Profile"
+              class="rounded-circle"
+              width="40"
+              height="40"
+            />
+          </button>
+        </div>
+
+        <!-- Mobile menu trigger -->
+        <button
+          class="btn btn-light border-0 rounded-circle icon-btn d-lg-none d-inline-flex align-items-center justify-content-center ms-auto flex-shrink-0"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileNav"
+          aria-controls="mobileNav"
+          aria-label="Open menu"
+        >
+          <i class="bi bi-list fs-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="container-xxl py-4 py-lg-5">
+      <noscript>
+        <div
+          class="alert alert-warning border-0 border-start border-4 border-warning rounded-3 mb-4"
+          role="alert"
+        >
+          <p class="fw-semibold mb-1">JavaScript is required</p>
+          <p class="mb-0">
+            This app picks a random recipe for you. Please enable JavaScript to
+            see today&rsquo;s suggestion.
+          </p>
+        </div>
+      </noscript>
+
+      <!-- Recipe hero -->
+      <section
+        id="recipeHero"
+        class="recipe-hero card border-0 shadow-lg rounded-4 overflow-hidden mb-4"
+        aria-labelledby="recipeTitle"
+      >
+        <div class="row g-0">
+          <div class="col-lg-5 hero-media position-relative">
+            <img
+              id="recipe-image"
+              class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+              src="assets/img/meals/carbonara.jpg"
+              alt="Recipe photo"
+            />
+
+            <div class="position-absolute top-0 start-0 m-3 m-lg-4">
+              <div
+                class="bg-white rounded-pill shadow-sm px-3 py-2 d-inline-flex align-items-center gap-2"
+              >
+                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                <span class="fw-semibold" id="rating-average">&mdash;</span>
+                <span class="small text-secondary" id="rating-count"
+                  >(no reviews yet)</span
+                >
+              </div>
+            </div>
+
+            <div class="position-absolute bottom-0 start-0 end-0 m-3 m-lg-4">
+              <div class="glass-panel rounded-4 shadow p-3 p-lg-4">
+                <div class="row row-cols-3 g-2 text-center">
+                  <div class="col">
+                    <i
+                      class="bi bi-clock text-brand fs-4 d-block mb-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="small text-secondary d-block">Prep Time</span>
+                    <span class="fw-bold" id="prep-time">&mdash;</span>
+                  </div>
+                  <div class="col">
+                    <i
+                      class="bi bi-fire text-danger fs-4 d-block mb-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="small text-secondary d-block">Cook Time</span>
+                    <span class="fw-bold" id="cook-time">&mdash;</span>
+                  </div>
+                  <div class="col">
+                    <i
+                      class="bi bi-people text-primary fs-4 d-block mb-1"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="small text-secondary d-block">Servings</span>
+                    <span class="fw-bold" id="servings">&mdash;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="p-4 p-lg-5 h-100 d-flex flex-column">
+              <div
+                class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3"
+              >
+                <div class="d-flex flex-wrap gap-2">
+                  <span
+                    id="recipe-difficulty"
+                    class="badge rounded-pill bg-success-subtle text-success-emphasis fw-semibold px-3 py-2"
+                    >&mdash;</span
+                  >
+                  <span
+                    id="recipe-cuisine"
+                    class="badge rounded-pill bg-primary-subtle text-primary-emphasis fw-semibold px-3 py-2"
+                    >&mdash;</span
+                  >
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    class="btn btn-light border-0 rounded-circle icon-btn d-inline-flex align-items-center justify-content-center"
+                    type="button"
+                    aria-label="Save recipe"
+                    title="Save recipe"
+                  >
+                    <i class="bi bi-bookmark" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    class="btn btn-light border-0 rounded-circle icon-btn d-inline-flex align-items-center justify-content-center"
+                    type="button"
+                    aria-label="Share recipe"
+                    title="Share recipe"
+                  >
+                    <i class="bi bi-share" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <h1 id="recipeTitle" class="display-6 fw-bold lh-sm mb-3">
+                Recipe title
+              </h1>
+              <p id="recipe-description" class="fs-5 text-secondary mb-4">
+                Recipe description goes here.
+              </p>
+
+              <div
+                id="recipe-notice"
+                class="alert alert-danger border-0 border-start border-4 border-danger rounded-3 d-flex d-none align-items-start gap-3 px-3 py-3 mb-0"
+                role="alert"
+              >
+                <i
+                  class="bi bi-exclamation-triangle-fill fs-4 text-danger flex-shrink-0"
+                  aria-hidden="true"
+                ></i>
+                <div>
+                  <p
+                    id="recipe-notice-title"
+                    class="fw-semibold text-danger-emphasis mb-1"
+                  >
+                    Recipe notice
+                  </p>
+                  <p
+                    id="recipe-notice-text"
+                    class="small text-danger-emphasis mb-0"
+                  >
+                    Recipe notes will appear here.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="mt-auto pt-4 d-flex flex-wrap align-items-center justify-content-between gap-3"
+              >
+                <div class="d-flex flex-wrap gap-2">
+                  <a
+                    href="#ingredients"
+                    class="btn btn-brand rounded-pill px-4 py-2 fw-semibold"
+                  >
+                    Start cooking
+                    <i class="bi bi-arrow-down ms-1" aria-hidden="true"></i>
+                  </a>
+                  <button
+                    type="button"
+                    id="shuffleTop"
+                    class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold"
+                  >
+                    <i class="bi bi-shuffle me-1" aria-hidden="true"></i>Pick
+                    another
+                  </button>
+                </div>
+                <div
+                  class="d-flex align-items-center gap-3 small text-secondary"
+                >
+                  <span
+                    ><i
+                      class="bi bi-clock-history text-brand me-1"
+                      aria-hidden="true"
+                    ></i
+                    ><span id="total-time">&mdash;</span> total</span
+                  >
+                  <span class="vr" aria-hidden="true"></span>
+                  <span
+                    ><i
+                      class="bi bi-people text-brand me-1"
+                      aria-hidden="true"
+                    ></i
+                    >Serves <span id="serves-count">&mdash;</span></span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p id="recipeAnnouncement" class="visually-hidden" aria-live="polite"></p>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+          <!-- Navbar -->
+          <div class="recipe-toc-wrap">
+            <nav
+              id="recipeToc"
+              class="recipe-toc nav nav-pills flex-nowrap justify-content-lg-center gap-1 p-2 bg-white rounded-4 shadow-sm"
+              aria-label="Recipe sections"
+            >
+              <a
+                class="nav-link d-flex align-items-center gap-2 rounded-pill text-nowrap fw-medium"
+                href="#ingredients"
+              >
+                <i class="bi bi-list-check" aria-hidden="true"></i>Ingredients
+              </a>
+              <a
+                class="nav-link d-flex align-items-center gap-2 rounded-pill text-nowrap fw-medium"
+                href="#instructions"
+              >
+                <i class="bi bi-journal-text" aria-hidden="true"></i
+                >Instructions
+              </a>
+              <a
+                class="nav-link d-flex align-items-center gap-2 rounded-pill text-nowrap fw-medium"
+                href="#nutrition"
+              >
+                <i class="bi bi-pie-chart" aria-hidden="true"></i>Nutrition
+              </a>
+              <a
+                class="nav-link d-flex align-items-center gap-2 rounded-pill text-nowrap fw-medium"
+                href="#tips"
+              >
+                <i class="bi bi-lightbulb" aria-hidden="true"></i>Chef's Tips
+              </a>
+            </nav>
+          </div>
+
+          <!-- Ingredients -->
+          <section
+            id="ingredients"
+            class="recipe-section card border-0 shadow-sm rounded-4 mb-4"
+            aria-labelledby="ingredientsTitle"
+          >
+            <div class="card-body p-4 p-lg-5">
+              <div
+                class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4"
+              >
+                <div class="d-flex align-items-center gap-3">
+                  <span
+                    class="section-icon bg-brand-subtle text-brand rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                  >
+                    <i class="bi bi-list-check" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h2 id="ingredientsTitle" class="h3 fw-bold mb-1">
+                      Ingredients
+                    </h2>
+                    <p class="text-secondary mb-0">
+                      Everything you need for this recipe.
+                    </p>
+                  </div>
+                </div>
+                <span
+                  class="badge rounded-pill bg-white text-secondary border fw-medium px-3 py-2"
+                >
+                  <i class="bi bi-people me-1" aria-hidden="true"></i
+                  ><span id="ingredients-servings">&mdash;</span> servings
+                </span>
+              </div>
+
+              <div class="bg-brand-subtle rounded-4 p-3 p-md-4">
+                <div
+                  id="ingredientsList"
+                  class="row row-cols-1 row-cols-md-2 g-3"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Instructions -->
+          <section
+            id="instructions"
+            class="recipe-section card border-0 shadow-sm rounded-4 mb-4"
+            aria-labelledby="instructionsTitle"
+          >
+            <div class="card-body p-4 p-lg-5">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span
+                  class="section-icon bg-brand-subtle text-brand rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                >
+                  <i class="bi bi-journal-text" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h2 id="instructionsTitle" class="h3 fw-bold mb-1">
+                    Instructions
+                  </h2>
+                  <p class="text-secondary mb-0">
+                    Step-by-step instructions for this recipe.
+                  </p>
+                </div>
+              </div>
+
+              <div id="instructionsList" class="d-grid gap-4"></div>
+            </div>
+          </section>
+
+          <!-- Nutrition -->
+          <section
+            id="nutrition"
+            class="recipe-section card border-0 shadow-sm rounded-4 mb-4"
+            aria-labelledby="nutritionTitle"
+          >
+            <div class="card-body p-4 p-lg-5">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span
+                  class="section-icon bg-brand-subtle text-brand rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                >
+                  <i class="bi bi-pie-chart" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h2 id="nutritionTitle" class="h3 fw-bold mb-1">Nutrition</h2>
+                  <p class="text-secondary mb-0">Per serving, as prepared.</p>
+                </div>
+              </div>
+
+              <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+                <div class="col">
+                  <div
+                    class="nutrition-tile d-flex align-items-center justify-content-between gap-3 h-100 bg-body-tertiary rounded-4 p-3"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      <span
+                        class="nutrition-icon bg-brand-subtle text-brand rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                      >
+                        <i class="bi bi-fire" aria-hidden="true"></i>
+                      </span>
+                      <span class="fw-medium text-body-secondary"
+                        >Calories</span
+                      >
+                    </div>
+                    <span
+                      id="nutrition-calories"
+                      class="fw-bold fs-5 text-nowrap"
+                      >&mdash;</span
+                    >
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div
+                    class="nutrition-tile d-flex align-items-center justify-content-between gap-3 h-100 bg-body-tertiary rounded-4 p-3"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      <span
+                        class="nutrition-icon bg-primary-subtle text-primary-emphasis rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                      >
+                        <i
+                          class="bi bi-lightning-charge-fill"
+                          aria-hidden="true"
+                        ></i>
+                      </span>
+                      <span class="fw-medium text-body-secondary">Protein</span>
+                    </div>
+                    <span
+                      id="nutrition-protein"
+                      class="fw-bold fs-5 text-nowrap"
+                      >&mdash;</span
+                    >
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div
+                    class="nutrition-tile d-flex align-items-center justify-content-between gap-3 h-100 bg-body-tertiary rounded-4 p-3"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      <span
+                        class="nutrition-icon bg-warning-subtle text-warning-emphasis rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                      >
+                        <i class="bi bi-basket-fill" aria-hidden="true"></i>
+                      </span>
+                      <span class="fw-medium text-body-secondary"
+                        >Carbohydrates</span
+                      >
+                    </div>
+                    <span id="nutrition-carbs" class="fw-bold fs-5 text-nowrap"
+                      >&mdash;</span
+                    >
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div
+                    class="nutrition-tile d-flex align-items-center justify-content-between gap-3 h-100 bg-body-tertiary rounded-4 p-3"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      <span
+                        class="nutrition-icon bg-danger-subtle text-danger-emphasis rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                      >
+                        <i class="bi bi-droplet-fill" aria-hidden="true"></i>
+                      </span>
+                      <span class="fw-medium text-body-secondary">Fat</span>
+                    </div>
+                    <span id="nutrition-fat" class="fw-bold fs-5 text-nowrap"
+                      >&mdash;</span
+                    >
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div
+                    class="nutrition-tile d-flex align-items-center justify-content-between gap-3 h-100 bg-body-tertiary rounded-4 p-3"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      <span
+                        class="nutrition-icon bg-success-subtle text-success-emphasis rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                      >
+                        <i class="bi bi-flower1" aria-hidden="true"></i>
+                      </span>
+                      <span class="fw-medium text-body-secondary">Fiber</span>
+                    </div>
+                    <span id="nutrition-fiber" class="fw-bold fs-5 text-nowrap"
+                      >&mdash;</span
+                    >
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div
+                    class="nutrition-tile d-flex align-items-center justify-content-between gap-3 h-100 bg-body-tertiary rounded-4 p-3"
+                  >
+                    <div class="d-flex align-items-center gap-3">
+                      <span
+                        class="nutrition-icon bg-secondary-subtle text-secondary-emphasis rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                      >
+                        <i class="bi bi-box-fill" aria-hidden="true"></i>
+                      </span>
+                      <span class="fw-medium text-body-secondary">Sodium</span>
+                    </div>
+                    <span id="nutrition-sodium" class="fw-bold fs-5 text-nowrap"
+                      >&mdash;</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tips -->
+          <section
+            id="tips"
+            class="recipe-section card border-0 shadow-sm rounded-4 mb-4"
+            aria-labelledby="tipsTitle"
+          >
+            <div class="card-body p-4 p-lg-5">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span
+                  class="section-icon bg-brand-subtle text-brand rounded-3 d-inline-flex align-items-center justify-content-center fs-5 flex-shrink-0"
+                >
+                  <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h2 id="tipsTitle" class="h3 fw-bold mb-1">Chef's Tips</h2>
+                  <p class="text-secondary mb-0">
+                    Small details that make a big difference.
+                  </p>
+                </div>
+              </div>
+
+              <div id="tipsList" class="d-grid gap-3"></div>
+            </div>
+          </section>
+
+          <!-- Call to action -->
+          <section
+            class="card border-0 shadow-lg rounded-4 overflow-hidden"
+            aria-labelledby="ctaTitle"
+          >
+            <div
+              class="card-body brand-gradient text-white p-4 p-lg-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4"
+            >
+              <div>
+                <p
+                  class="eyebrow text-uppercase small fw-semibold opacity-75 mb-1"
+                >
+                  Still hungry?
+                </p>
+                <h2 id="ctaTitle" class="h2 fw-bold mb-2">
+                  Craving something different?
+                </h2>
+                <p class="mb-0 opacity-75">
+                  Let us pick another recipe made for your taste.
+                </p>
+              </div>
+              <div class="d-grid flex-shrink-0">
+                <button
+                  type="button"
+                  id="shuffleCta"
+                  class="btn btn-light btn-lg rounded-pill fw-semibold px-4 text-brand"
+                >
+                  <i class="bi bi-shuffle me-2" aria-hidden="true"></i>Try
+                  Another Recipe
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Footer -->
+          <footer class="text-center py-5 mt-2">
+            <p class="fw-semibold mb-1">
+              <i class="bi bi-egg-fried text-brand me-1" aria-hidden="true"></i
+              >What's For Dinner
+            </p>
+            <p class="small text-secondary mb-0">
+              Made with fresh ingredients and a little love.
+            </p>
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile menu -->
+    <div
+      class="offcanvas offcanvas-end"
+      tabindex="-1"
+      id="mobileNav"
+      aria-labelledby="mobileNavLabel"
+    >
+      <div class="offcanvas-header border-bottom border-warning-subtle">
+        <h2
+          class="offcanvas-title h6 fw-bold d-flex align-items-center gap-2 mb-0"
+          id="mobileNavLabel"
+        >
+          <span
+            class="brand-mark-sm brand-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
+          >
+            <i class="bi bi-egg-fried" aria-hidden="true"></i>
+          </span>
+          What's For Dinner
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close menu"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <div
+          class="d-flex align-items-center gap-3 p-3 rounded-4 bg-body-tertiary mb-4"
+        >
+          <img
+            src="assets/img/avatar-4-small.jpg"
+            alt="Profile"
+            class="rounded-circle flex-shrink-0"
+            width="48"
+            height="48"
+          />
+          <div>
+            <p class="fw-semibold mb-0">Alex Morgan</p>
+            <p class="small text-body-secondary mb-0">Home cook</p>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button
+            class="btn btn-light text-start d-flex align-items-center gap-3 rounded-3 py-3 px-3"
+            type="button"
+          >
+            <i class="bi bi-bookmark fs-5 text-brand" aria-hidden="true"></i
+            >Saved Recipes
+          </button>
+          <button
+            class="btn btn-light text-start d-flex align-items-center gap-3 rounded-3 py-3 px-3"
+            type="button"
+          >
+            <i
+              class="bi bi-clock-history fs-5 text-brand"
+              aria-hidden="true"
+            ></i
+            >Recent
+          </button>
+          <button
+            class="btn btn-light text-start d-flex align-items-center gap-3 rounded-3 py-3 px-3"
+            type="button"
+          >
+            <i class="bi bi-gear fs-5 text-brand" aria-hidden="true"></i
+            >Settings
+          </button>
+          <button
+            class="btn btn-light text-start d-flex align-items-center gap-3 rounded-3 py-3 px-3"
+            type="button"
+          >
+            <i class="bi bi-person fs-5 text-brand" aria-hidden="true"></i
+            >Profile
+          </button>
+        </div>
+
+        <a
+          href="#ingredients"
+          class="btn btn-brand w-100 rounded-pill mt-4 py-2 fw-semibold"
+          data-bs-dismiss="offcanvas"
+        >
+          Jump to recipe
+          <i class="bi bi-arrow-down ms-1" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
